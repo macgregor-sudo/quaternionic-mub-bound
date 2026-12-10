@@ -1,0 +1,22 @@
+name = "quaternionic_mub_bound"
+version = "0.1.0"
+homepage = "https://github.com/macgregor-sudo/quaternionic-mub-bound"
+defaultTargets = ["QuaternionicMUB"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "cartan_cubic_planes"
+scope = "macgregor-sudo"
+git = "https://github.com/macgregor-sudo/cartan-cubic-planes.git"
+rev = "1757cc7c89275ab7add4f8bbde4ca7171422bbc4"
+
+[[lean_lib]]
+name = "QuaternionicMUB"
+srcDir = "src"
+roots = ["QuaternionicMUB.DimensionThree.All", "QuaternionicMUB.DimensionThree.Challenge"]
+globs = ["QuaternionicMUB.+"]

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization, please cite it as below. It accompanies the
+  paper of the same title.
+title: At most four mutually unbiased bases in quaternionic dimension three — Lean 4 formalization
+type: software
+version: 0.1.0
+authors:
+  - family-names: MacGregor
+    given-names: Robert R.
+    orcid: https://orcid.org/0009-0003-1734-8054
+license: Apache-2.0
+repository-code: https://github.com/macgregor-sudo/quaternionic-mub-bound

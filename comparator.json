@@ -1,0 +1,13 @@
+{
+  "challenge_module": "QuaternionicMUB.DimensionThree.Challenge",
+  "solution_module": "QuaternionicMUB.DimensionThree.Solution",
+  "theorem_names": [
+    "QuaternionicMUB.DimensionThree.maximum_four"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
