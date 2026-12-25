@@ -30,8 +30,8 @@ theorem zero_trace_triples_have_three_elements (B : Fin 5 → QBasis) : HasThree
   intro t ht
   exact (Finset.mem_powersetCard.mp (Finset.mem_filter.mp ht).1).2
 
-/-- Counting ordered incidences gives 20 on the vertex side and a multiple
-of three on the block side. This argument has no geometric hypotheses. -/
+/-- Counting ordered incidences gives 20 when counted by labels and a multiple
+of three when counted by triples. This argument has no geometric hypotheses. -/
 theorem five_vertices_cannot_each_lie_in_four_triples (T : Blocks) (sizes : HasThreeElementBlocks T) : ¬HasDegreeFour T := by
   classical
   intro deg

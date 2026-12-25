@@ -5,13 +5,17 @@ public import QuaternionicMUB.DimensionThree.Interference.Bessel
 public import QuaternionicMUB.DimensionThree.Interference.Rotations
 public import QuaternionicMUB.DimensionThree.Fourier.NormalForm
 
-/-! The bound on squared vertex overlaps, and the bound of two on the sum of inner products of the
-Hopf images of two rows under every proper rotation. -/
+/-! The bound on the squared real inner products of a unit quaternion with the triangle vertices, and
+the bound of two, under every proper rotation, on the sum of inner products of the images of two rows
+under the Hopf map. -/
 
 @[expose] public section
 namespace QuaternionicMUB.DimensionThree
 
-/-- The sum of squared overlaps with the triangle vertices is at most nine halves. -/
+/-- For distinct rows `r`, `s`, a unit quaternion `x` and phase vectors whose relative phases satisfy
+the autocorrelation condition, the squared real inner products of `x` with the vertices
+`triangleVertex (P u) r s k`, over all `u` and `k`, sum to at most
+nine halves (Proposition 2 of the paper). -/
 theorem interference_bound {ι : Type*} [Fintype ι] :
     ∀ (P : ι → UnitPhase), PhaseFamily P →
     ∀ (r s : Row), r ≠ s → ∀ x : Q, Quaternion.normSq x = 1 →

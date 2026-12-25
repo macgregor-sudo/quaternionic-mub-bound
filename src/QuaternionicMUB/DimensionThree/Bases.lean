@@ -16,7 +16,7 @@ namespace QuaternionicMUB.DimensionThree
 /-- The columns of a quaternionic unitary matrix are an ordered orthonormal basis. -/
 abbrev Basis := ↥(unitary (Matrix (Fin 3) (Fin 3) (Quaternion ℝ)))
 
-/-- Every cross-basis squared inner product is one third. -/
+/-- The squared norm of every inner product of vectors from the two bases is one third. -/
 def MutuallyUnbiased (U V : Basis) : Prop :=
   ∀ a b, Quaternion.normSq ((U.valᴴ * V.val) a b) = (1 / 3 : ℝ)
 

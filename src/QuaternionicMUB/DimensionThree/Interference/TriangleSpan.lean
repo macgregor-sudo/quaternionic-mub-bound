@@ -25,7 +25,7 @@ private theorem complex_span_phase_roots :
   · exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩)
   · exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩)
 
-/-- The three row-ratio vertices span the real subspace `p_r ℂ (star p_s)`. -/
+/-- The three vertices span the real subspace `p_r ℂ (star p_s)`. -/
 theorem triangle_plane_eq_span_vertices (p : UnitPhase) (r s : Row) :
     phasePlane (p.val r) (p.val s) (p.property r) (p.property s) =
       Submodule.span ℝ (Set.range (triangleVertex p r s)) := by

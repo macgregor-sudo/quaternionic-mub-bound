@@ -6,7 +6,7 @@ public import QuaternionicMUB.DimensionThree.Fourier.Quartet
 
 /-! The one-parameter family of quartets of Chterental and Đoković.
 
-For real `s t` with `s^2 + t^2 = 3/4` the family consists of the standard basis `I`, the
+For real `s t` with `s^2 + t^2 = 3/4` the quartet with parameters `s`, `t` consists of the standard basis `I`, the
 Fourier basis `F` with entries `ω^{mb}/√3`, and `A(s,t)/√3`, `A(-s,-t)/√3`, where `A(s,t)` has
 diagonal entries `ζ = -1/2 + s i + t j` and off-diagonal entries `1`
 (arXiv:0708.4051v1, Example 5.5 and the sentence before it, p. 27). The Fourier basis is the
@@ -59,7 +59,7 @@ theorem oneParameterScaled_mul_conjTranspose (s t : ℝ) (h : s ^ 2 + t ^ 2 = 3 
     ext <;> simp <;> ring_nf <;> simp only [invRootThree_sq] <;> ring_nf <;>
     linear_combination (1 / 3 : ℝ) * h
 
-/-- The basis `A(s,t)/√3` of the family, for `s^2 + t^2 = 3/4`. -/
+/-- The basis `A(s,t)/√3` of the quartet, for `s^2 + t^2 = 3/4`. -/
 def oneParameterBasis (s t : ℝ) (h : s ^ 2 + t ^ 2 = 3 / 4) : Basis :=
   ⟨invRootThree • oneParameterMatrix s t,
     Unitary.mem_iff.mpr ⟨oneParameterScaled_conjTranspose_mul s t h, oneParameterScaled_mul_conjTranspose s t h⟩⟩
@@ -118,7 +118,7 @@ theorem fourierQuartet_succ_entry (a m b : Fin 3) :
     (fourierQuartet a.succ).val m b = rootPhase (a.val * m.val ^ 2 + b.val * m.val) := by
   rw [fourierQuartet_succ_apply, ofComplex_qutritRoot_pow_div]
 
-/-- The second member of the complex quartet is the Fourier basis, `F_{mb} = ω^{mb}/√3`. -/
+/-- Member 1 of the complex quartet is the Fourier basis, `F_{mb} = ω^{mb}/√3`. -/
 theorem fourierQuartet_one_apply (m b : Fin 3) :
     (fourierQuartet 1).val m b =
       Quaternion.ofComplex (qutritRoot ^ (m.val * b.val) / (Real.sqrt 3 : ℂ)) := by
@@ -183,7 +183,7 @@ theorem oneParameterBasis_unbiased_neg (s t : ℝ) (h : s ^ 2 + t ^ 2 = 3 / 4) :
   · linear_combination ((4 * s ^ 2 + 4 * t ^ 2 - 11) / 36) * h
   · linear_combination (4 / 9 : ℝ) * h
 
-/-- The four bases of the family are pairwise mutually unbiased. -/
+/-- The four bases of the quartet are pairwise mutually unbiased. -/
 theorem oneParameterQuartet_pairwise_unbiased (s t : ℝ) (h : s ^ 2 + t ^ 2 = 3 / 4) :
     Pairwise fun i j => MutuallyUnbiased (oneParameterQuartet s t h i) (oneParameterQuartet s t h j) := by
   have h' := neg_sq_add_neg_sq h

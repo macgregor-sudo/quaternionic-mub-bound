@@ -3,7 +3,7 @@ module
 
 public import QuaternionicMUB.DimensionThree.CosineTable.TraceIdentities
 
-/-! Entrywise contraction and cyclic cancellation in the area trace. -/
+/-! The identity for entrywise products, and the cancellation of terms summed over `m` modulo three, in the proof of the trace identity for the signed double area. -/
 
 @[expose] public section
 noncomputable section
@@ -24,7 +24,7 @@ private theorem entryConj_J : entryConj signMatrix = signMatrix := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [entryConj]
 
-/-- The two indices in the mixed Hadamard terms cancel by the signs of J. -/
+/-- The terms with two different inner indices cancel by the signs of J. -/
 private theorem hadamard_contraction (X Y Z W : ComplexMatrix2) :
     (2 : ℂ) • ((X.hadamard Y) * signMatrix * (Z.hadamard W)) =
       (X * signMatrix * Z).hadamard (Y * W) + (X * Z).hadamard (Y * signMatrix * W) := by

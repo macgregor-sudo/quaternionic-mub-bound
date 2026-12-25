@@ -3,8 +3,8 @@ module
 
 public import QuaternionicMUB.DimensionThree.Fourier.PhaseGeometry
 
-/-! After a unitary change sending one basis to the coordinate basis `QBasis.coordinate`, the
-remaining bases have phased Fourier representatives. -/
+/-! After a unitary change sending one basis to the standard basis `QBasis.coordinate`, the
+remaining bases have phased Fourier representatives, the columns of `D_p F` for a phase vector `p`. -/
 
 @[expose] public section
 noncomputable section
@@ -30,8 +30,8 @@ private theorem transport_phased (p q : UnitPhase) :
   rw [← mul_assoc, Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
   rfl
 
-/-- Rephasing both Fourier bases by the inverse first row-phase matrix reduces their
-unbiasedness to the autocorrelation condition on the relative phases (`FourierFlat`). -/
+/-- Multiplying both phased Fourier bases on the left by the inverse of the diagonal matrix `D_p` reduces
+their unbiasedness to the autocorrelation condition on the relative phases (`FourierFlat`). -/
 theorem phased_fourier_unbiased_iff_flat :
     ∀ p q : UnitPhase,
   (phasedFourier p).MutuallyUnbiased (phasedFourier q) ↔ FourierFlat (relativePhases p q) := by
@@ -42,11 +42,12 @@ theorem phased_fourier_unbiased_iff_flat :
   rw [← D.transport_mutuallyUnbiased (phasedFourier p) (phasedFourier q), hp, transport_phased]
   exact ⟨fourier_unbiased_correlations _ _, fun h => fourier_unbiased_of_correlations _ _ h.1 h.2⟩
 
-/-- A common unitary change sends the selected basis to the coordinate basis `QBasis.coordinate`.
+/-- A common unitary change sends the selected basis to the standard basis `QBasis.coordinate`.
 Each other basis then has a phased Fourier representative whose column `a` spans the same ray as
 vector `a` of the transformed basis.
-The order-three quaternionic Hadamard normal form is due to Chterental and Đoković
-(arXiv:0708.4051v1, §4 and the proof of Theorem 5.4). -/
+Chterental and Đoković (arXiv:0708.4051v1, §4 and the proof of Theorem 5.4) reduce every quaternionic
+Hadamard matrix of order three to the Fourier matrix `√3 F`, allowing column permutations. The normal
+form `D_p (√3 F) D_λ` used here is imported from `cartan-cubic-planes` and needs no column permutation. -/
 theorem exists_phased_fourier_representatives {ι : Type*} :
     ∀ (B : ι → QBasis), IsMUBFamily B → ∀ i : ι,
   ∃ P : {j : ι // j ≠ i} → UnitPhase, PhaseFamily P ∧

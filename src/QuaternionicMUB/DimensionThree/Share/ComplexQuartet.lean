@@ -30,7 +30,7 @@ theorem fourierQuartet_three_entry (m b : Fin 3) :
 
 theorem fourierQuartet_zero_val : (fourierQuartet 0).val = 1 := fourierQuartet_zero
 
-/-- The overlap matrix of members 0 and 1 of the complex quartet, in coordinates. -/
+/-- The matrix `UᴴV` of inner products of members 0 and 1 of the complex quartet, in coordinates. -/
 def quartetOverlap01 : Matrix (Fin 3) (Fin 3) (Quaternion ℝ) :=
   !![⟨(κ), 0, 0, 0⟩, ⟨(κ), 0, 0, 0⟩, ⟨(κ), 0, 0, 0⟩;
     ⟨(κ), 0, 0, 0⟩, ⟨(-κ/2), (1/2), 0, 0⟩, ⟨(-κ/2), (-1/2), 0, 0⟩;
@@ -45,7 +45,7 @@ theorem quartet_overlap_01 :
       quartetOverlap01] <;> (try constructorm* _ ∧ _) <;> (try ring_nf) <;>
     (try simp only [invRootThree_sq]) <;> (try ring_nf)
 
-/-- The overlap matrix of members 1 and 2 of the complex quartet, in coordinates. -/
+/-- The matrix `UᴴV` of inner products of members 1 and 2 of the complex quartet, in coordinates. -/
 def quartetOverlap12 : Matrix (Fin 3) (Fin 3) (Quaternion ℝ) :=
   !![⟨0, (κ), 0, 0⟩, ⟨(1/2), (-κ/2), 0, 0⟩, ⟨(1/2), (-κ/2), 0, 0⟩;
     ⟨(1/2), (-κ/2), 0, 0⟩, ⟨0, (κ), 0, 0⟩, ⟨(1/2), (-κ/2), 0, 0⟩;
@@ -60,7 +60,7 @@ theorem quartet_overlap_12 :
       quartetOverlap12] <;> (try constructorm* _ ∧ _) <;> (try ring_nf) <;>
     (try simp only [invRootThree_sq]) <;> (try ring_nf)
 
-/-- The overlap matrix of members 2 and 0 of the complex quartet, in coordinates. -/
+/-- The matrix `UᴴV` of inner products of members 2 and 0 of the complex quartet, in coordinates. -/
 def quartetOverlap20 : Matrix (Fin 3) (Fin 3) (Quaternion ℝ) :=
   !![⟨(κ), 0, 0, 0⟩, ⟨(-κ/2), (-1/2), 0, 0⟩, ⟨(-κ/2), (-1/2), 0, 0⟩;
     ⟨(κ), 0, 0, 0⟩, ⟨(-κ/2), (1/2), 0, 0⟩, ⟨(κ), 0, 0, 0⟩;
@@ -75,7 +75,7 @@ theorem quartet_overlap_20 :
       quartetOverlap20] <;> (try constructorm* _ ∧ _) <;> (try ring_nf) <;>
     (try simp only [invRootThree_sq]) <;> (try ring_nf)
 
-/-- The overlap matrix of members 1 and 3 of the complex quartet, in coordinates. -/
+/-- The matrix `UᴴV` of inner products of members 1 and 3 of the complex quartet, in coordinates. -/
 def quartetOverlap13 : Matrix (Fin 3) (Fin 3) (Quaternion ℝ) :=
   !![⟨0, (-κ), 0, 0⟩, ⟨(1/2), (κ/2), 0, 0⟩, ⟨(1/2), (κ/2), 0, 0⟩;
     ⟨(1/2), (κ/2), 0, 0⟩, ⟨0, (-κ), 0, 0⟩, ⟨(1/2), (κ/2), 0, 0⟩;
@@ -90,7 +90,7 @@ theorem quartet_overlap_13 :
       quartetOverlap13] <;> (try constructorm* _ ∧ _) <;> (try ring_nf) <;>
     (try simp only [invRootThree_sq]) <;> (try ring_nf)
 
-/-- The overlap matrix of members 3 and 0 of the complex quartet, in coordinates. -/
+/-- The matrix `UᴴV` of inner products of members 3 and 0 of the complex quartet, in coordinates. -/
 def quartetOverlap30 : Matrix (Fin 3) (Fin 3) (Quaternion ℝ) :=
   !![⟨(κ), 0, 0, 0⟩, ⟨(-κ/2), (1/2), 0, 0⟩, ⟨(-κ/2), (1/2), 0, 0⟩;
     ⟨(κ), 0, 0, 0⟩, ⟨(κ), 0, 0, 0⟩, ⟨(-κ/2), (-1/2), 0, 0⟩;
@@ -105,7 +105,7 @@ theorem quartet_overlap_30 :
       quartetOverlap30] <;> (try constructorm* _ ∧ _) <;> (try ring_nf) <;>
     (try simp only [invRootThree_sq]) <;> (try ring_nf)
 
-/-- The overlap matrix of members 0 and 2 of the complex quartet, in coordinates. -/
+/-- The matrix `UᴴV` of inner products of members 0 and 2 of the complex quartet, in coordinates. -/
 def quartetOverlap02 : Matrix (Fin 3) (Fin 3) (Quaternion ℝ) :=
   !![⟨(κ), 0, 0, 0⟩, ⟨(κ), 0, 0, 0⟩, ⟨(κ), 0, 0, 0⟩;
     ⟨(-κ/2), (1/2), 0, 0⟩, ⟨(-κ/2), (-1/2), 0, 0⟩, ⟨(κ), 0, 0, 0⟩;
@@ -120,7 +120,7 @@ theorem quartet_overlap_02 :
       quartetOverlap02] <;> (try constructorm* _ ∧ _) <;> (try ring_nf) <;>
     (try simp only [invRootThree_sq]) <;> (try ring_nf)
 
-/-- The overlap matrix of members 2 and 3 of the complex quartet, in coordinates. -/
+/-- The matrix `UᴴV` of inner products of members 2 and 3 of the complex quartet, in coordinates. -/
 def quartetOverlap23 : Matrix (Fin 3) (Fin 3) (Quaternion ℝ) :=
   !![⟨0, (κ), 0, 0⟩, ⟨(1/2), (-κ/2), 0, 0⟩, ⟨(1/2), (-κ/2), 0, 0⟩;
     ⟨(1/2), (-κ/2), 0, 0⟩, ⟨0, (κ), 0, 0⟩, ⟨(1/2), (-κ/2), 0, 0⟩;
@@ -135,7 +135,7 @@ theorem quartet_overlap_23 :
       quartetOverlap23] <;> (try constructorm* _ ∧ _) <;> (try ring_nf) <;>
     (try simp only [invRootThree_sq]) <;> (try ring_nf)
 
-/-- The overlap matrix of members 3 and 1 of the complex quartet, in coordinates. -/
+/-- The matrix `UᴴV` of inner products of members 3 and 1 of the complex quartet, in coordinates. -/
 def quartetOverlap31 : Matrix (Fin 3) (Fin 3) (Quaternion ℝ) :=
   !![⟨0, (κ), 0, 0⟩, ⟨(1/2), (-κ/2), 0, 0⟩, ⟨(1/2), (-κ/2), 0, 0⟩;
     ⟨(1/2), (-κ/2), 0, 0⟩, ⟨0, (κ), 0, 0⟩, ⟨(1/2), (-κ/2), 0, 0⟩;
@@ -150,7 +150,7 @@ theorem quartet_overlap_31 :
       quartetOverlap31] <;> (try constructorm* _ ∧ _) <;> (try ring_nf) <;>
     (try simp only [invRootThree_sq]) <;> (try ring_nf)
 
-/-- The 27 real parts of triple products for members 0, 1, 2 of the complex quartet. -/
+/-- The 27 real parts of cyclic products of three overlaps for members 0, 1, 2 of the complex quartet. -/
 def quartetTripleTable012 : Fin 3 → Fin 3 → Fin 3 → ℝ :=
   ![![![0, (1/6), (1/6)], ![(1/6), 0, (1/6)], ![(1/6), (1/6), 0]],
     ![![(1/6), 0, (1/6)], ![(1/6), (1/6), 0], ![0, (1/6), (1/6)]],
@@ -175,7 +175,7 @@ theorem quartet_share_012 :
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   norm_num
 
-/-- The 27 real parts of triple products for members 0, 1, 3 of the complex quartet. -/
+/-- The 27 real parts of cyclic products of three overlaps for members 0, 1, 3 of the complex quartet. -/
 def quartetTripleTable013 : Fin 3 → Fin 3 → Fin 3 → ℝ :=
   ![![![0, (1/6), (1/6)], ![(1/6), 0, (1/6)], ![(1/6), (1/6), 0]],
     ![![(1/6), (1/6), 0], ![0, (1/6), (1/6)], ![(1/6), 0, (1/6)]],
@@ -200,7 +200,7 @@ theorem quartet_share_013 :
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   norm_num
 
-/-- The 27 real parts of triple products for members 0, 2, 3 of the complex quartet. -/
+/-- The 27 real parts of cyclic products of three overlaps for members 0, 2, 3 of the complex quartet. -/
 def quartetTripleTable023 : Fin 3 → Fin 3 → Fin 3 → ℝ :=
   ![![![0, (1/6), (1/6)], ![(1/6), 0, (1/6)], ![(1/6), (1/6), 0]],
     ![![(1/6), 0, (1/6)], ![(1/6), (1/6), 0], ![0, (1/6), (1/6)]],
@@ -225,7 +225,7 @@ theorem quartet_share_023 :
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   norm_num
 
-/-- The 27 real parts of triple products for members 1, 2, 3 of the complex quartet. -/
+/-- The 27 real parts of cyclic products of three overlaps for members 1, 2, 3 of the complex quartet. -/
 def quartetTripleTable123 : Fin 3 → Fin 3 → Fin 3 → ℝ :=
   ![![![0, (1/6), (1/6)], ![(1/6), (1/6), 0], ![(1/6), 0, (1/6)]],
     ![![(1/6), (1/6), 0], ![(1/6), 0, (1/6)], ![0, (1/6), (1/6)]],

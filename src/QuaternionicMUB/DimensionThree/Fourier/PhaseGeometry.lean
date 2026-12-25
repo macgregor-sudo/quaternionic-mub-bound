@@ -6,7 +6,7 @@ public import ThirteenPlanes.Quaternionic.NativeFloor
 public import ThirteenPlanes.Quaternionic.TripleTrace
 public import ThirteenPlanes.Quaternionic.ImaginaryConjugation
 
-/-! Unit quaternion row phases, their Hopf images, and the triangle determined by a pair of rows. -/
+/-! The entries of a phase vector (a triple of unit quaternions), which multiply the rows of the Fourier matrix, their images under the Hopf map, and, for two rows `r`, `s`, the triangle with vertex set `T_rs(p) = {p_r ω^k (star p_s) : k = 0, 1, 2}`. -/
 
 @[expose] public section
 noncomputable section
@@ -22,7 +22,8 @@ abbrev UnitPhase := {p : Row → Q // ∀ m, Quaternion.normSq (p m) = 1}
 def relativePhases (p q : UnitPhase) (m : Row) : Q := star (p.val m) * q.val m
 
 /-- The autocorrelation condition on `p`: the lag-one cyclic autocorrelations of both complex
-components, `phaseA p` and `phaseB p`, vanish. -/
+components, `α = phaseA p` and `β = phaseB p`, vanish: `∑ m, α_{m+1} (star α_m) = 0` and
+`∑ m, β_{m+1} (star β_m) = 0`. -/
 def FourierFlat (p : Row → Q) : Prop :=
   Heron.correlation (phaseA p) = 0 ∧ Heron.correlation (phaseB p) = 0
 
@@ -71,13 +72,13 @@ def spinMatrix (q : Q) : ComplexMatrix2 :=
 def forwardEdge (M : Row → ComplexMatrix2) (m : Row) : ComplexMatrix2 :=
   (M m).hadamard ((M (m+1)).map fun z => star z)
 
-/-- The vector `γ(p)` with `γ(α + βj)_m = 2|α_m|^2 - 1`, the `i`-component of the Hopf image of `p_m`. -/
+/-- The vector `γ(p)` with `γ(α + βj)_m = 2|α_m|^2 - 1`, the `i`-component of the image of `p_m` under the Hopf map. -/
 def cosineColumn (p : UnitPhase) (m : Row) : ℝ := 2 * Complex.normSq (phaseA p.val m) - 1
 
 def signedDoubleArea (u v : Row → ℝ) : ℝ :=
   (u 1-u 0)*(v 2-v 0) - (u 2-u 0)*(v 1-v 0)
 
-/-- The trace formula for signed double area in terms of the relative phases. -/
+/-- The trace identity for the signed double area (twice the signed area) in terms of the relative phases. -/
 def SignedAreaIdentity : Prop :=
   ∀ p q : UnitPhase, FourierFlat p.val → FourierFlat q.val →
     let P := fun m => spinMatrix (p.val m)
@@ -105,8 +106,8 @@ def phasedFourier (p : UnitPhase) : QBasis := phasedFourierBasis p.val p.propert
 def FourierFlatnessCriterion : Prop := ∀ p q : UnitPhase,
   (phasedFourier p).MutuallyUnbiased (phasedFourier q) ↔ FourierFlat (relativePhases p q)
 
-/-- The column `g^{uv}` of a pair of phase vectors: the inner products of the Hopf images of
-their entries, row by row. -/
+/-- The column `g^{uv}` of a pair of phase vectors: the inner products of the images of
+their entries under the Hopf map, row by row. -/
 def pairCosineColumn (p q : UnitPhase) (r : Row) : ℝ :=
   inner ℝ (hopfImage (p.val r)) (hopfImage (q.val r))
 

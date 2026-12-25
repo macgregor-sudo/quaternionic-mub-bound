@@ -3,7 +3,7 @@ module
 
 public import QuaternionicMUB.DimensionThree.CosineTable.SignedArea
 
-/-! Two unit phase vectors that each satisfy `FourierFlat` but for which `γ(p)` and `γ(q)` have
+/-! Two phase vectors that each satisfy `FourierFlat` but for which `γ(p)` and `γ(q)` have
 nonzero signed double area. -/
 
 @[expose] public section
@@ -37,14 +37,14 @@ private theorem q_flat : FourierFlat q.val := by
   constructor <;> apply Complex.ext <;>
     norm_num [q, w, Heron.correlation, phaseA, phaseB, Complex.mul_re, Complex.mul_im]
 
-/-- A nonzero signed area when each phase vector, but not their relative phase, satisfies the
+/-- A nonzero signed double area when each phase vector, but not their relative phase, satisfies the
 autocorrelation condition. -/
 theorem nonzero_area : ∃ p q : UnitPhase, FourierFlat p.val ∧ FourierFlat q.val ∧
     signedDoubleArea (cosineColumn p) (cosineColumn q) = 9 / 4 := by
   refine ⟨p, q, p_flat, q_flat, ?_⟩
   norm_num [p, q, w, cosineColumn, signedDoubleArea, phaseA, Complex.normSq_apply]
 
-/-- The trace side of the signed trace identity has the same value in this example. -/
+/-- The right-hand side of the trace identity for the signed double area has the same value in this example. -/
 private theorem trace_side_value :
     let P := fun m => spinMatrix (p.val m)
     let Q := fun m => spinMatrix (q.val m)

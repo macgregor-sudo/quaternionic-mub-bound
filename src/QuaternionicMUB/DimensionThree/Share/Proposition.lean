@@ -12,7 +12,7 @@ noncomputable section
 open scoped Matrix
 namespace QuaternionicMUB.DimensionThree
 
-/-! ### Equivalence of four-member families is an equivalence relation -/
+/-! ### Equivalence of families of four is an equivalence relation -/
 
 theorem diagonal_mul_permMatrix (e : Fin 3 → Quaternion ℝ) (ρ : Equiv.Perm (Fin 3)) :
     Matrix.diagonal e * ρ.permMatrix (Quaternion ℝ) =
@@ -82,7 +82,7 @@ theorem QuartetEquivalent.trans {B C D : Fin 4 → Basis} (h₁ : QuartetEquival
   rw [hD, hC]
   simp only [Matrix.mul_assoc]
 
-/-- Equivalence of four-member families is an equivalence relation. -/
+/-- Equivalence of families of four is an equivalence relation. -/
 theorem quartetEquivalent_equivalence : Equivalence QuartetEquivalent :=
   ⟨quartetEquivalent_refl, QuartetEquivalent.symm, QuartetEquivalent.trans⟩
 

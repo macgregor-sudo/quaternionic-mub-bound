@@ -10,8 +10,8 @@ open QuaternionicMUB
 
 namespace QuaternionicMUB.DimensionThree
 
-/-- A five-label obstruction also bounds arbitrary sets, including those for which
-the natural-valued cardinal would default to zero. -/
+/-- The theorem that no five bases are pairwise unbiased also bounds arbitrary sets, including those
+for which `Set.ncard` would default to zero. -/
 theorem card_le_four_of_no_five (hno : NoFiveBases) (S : Set Basis) (hS : S.Pairwise MutuallyUnbiased) :
     S.Finite ∧ S.ncard ≤ 4 := by
   classical

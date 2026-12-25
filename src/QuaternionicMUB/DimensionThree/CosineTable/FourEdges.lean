@@ -5,7 +5,7 @@ public import QuaternionicMUB.DimensionThree.CosineTable.Definitions
 
 /-! Of the six columns on four labels, exactly four have a repeated entry when adjacent columns
 have zero signed double area, some two columns have nonzero signed double area, and the graph of
-equal entries contains no triangle joined by an edge to its fourth label (a paw). -/
+equal entries contains no triangle joined by an edge to the fourth label (a paw). -/
 
 @[expose] public section
 noncomputable section
@@ -116,7 +116,7 @@ private theorem forbidden_diagonal {g : Edge → Row → ℝ} (forbidden : HasNo
   have h23 : equalOnRows g r s e.val.2 f.val.2 := cross (Or.inr rfl) (Or.inr rfl)
   exact ⟨h01, h12, h20, h23⟩
 
-/-- Two columns of nonzero area are disjoint edges. The other four columns
+/-- Two columns with nonzero signed double area belong to disjoint pairs of labels. The other four columns
 are constant, and a repeated entry in either chosen column would produce a paw. -/
 theorem four_repeated_pairs_of_nonzero_area_columns :
     ∀ g : Edge → Row → ℝ, (∀ e f, EdgesAdjacent e f → signedDoubleArea (g e) (g f) = 0) →

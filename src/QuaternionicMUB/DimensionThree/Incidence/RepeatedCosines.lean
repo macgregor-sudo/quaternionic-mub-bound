@@ -12,7 +12,7 @@ public import QuaternionicMUB.DimensionThree.Alignment.CollinearGrams
 public import QuaternionicMUB.DimensionThree.CosineTable.FourEdges
 public import QuaternionicMUB.DimensionThree.CosineTable.NonzeroAreaColumns
 
-/-! Whichever of the five bases is sent to the coordinate basis `QBasis.coordinate`, exactly four
+/-! Whichever of the five bases is sent to the standard basis `QBasis.coordinate`, exactly four
 pairs of the other bases give a column of `g` with a repeated entry; the incidence count then
 excludes five bases. -/
 
@@ -38,6 +38,7 @@ theorem four_zero_trace_triples_at_each_basis :
     ∀ B : Fin 5 → QBasis, IsMUBFamily B → HasDegreeFour (zeroTraceTriples B) :=
   four_incident_triples_of_four_repeated_pairs exactly_four_repeated_pairs repeated_row_cosine_iff_zero_triple_trace
 
+/-- There are no five pairwise mutually unbiased orthonormal bases of ℍ³ (Theorem 7 of the paper). -/
 theorem no_five_mutually_unbiased_bases :
     ∀ B : Fin 5 → QBasis, ¬IsMUBFamily B :=
   no_five_of_four_incident_triples four_zero_trace_triples_at_each_basis

@@ -3,8 +3,8 @@ module
 
 public import QuaternionicMUB.DimensionThree.Fourier.PhaseGeometry
 
-/-! Signed sums of coordinate products for three nonnegative unit vectors in three dimensions whose
-squared coordinates satisfy a strict convex relation. -/
+/-! Signed sums of coordinate products for three nonnegative unit vectors in three dimensions, where
+each squared coordinate of one is the same strict convex combination of those of the other two. -/
 
 @[expose] public section
 noncomputable section
@@ -42,8 +42,8 @@ private theorem unit_not_dominate (p q : Row → ℝ) (hp : ∀ i, 0 ≤ p i) (h
     ⟨k, mem_univ _, (sq_lt_sq₀ (hq k) (hp k)).mpr hk⟩
   linarith
 
-/-- When `p` exceeds `q` at only one coordinate `k`, the square relation and the two given bounds
-force all three unsigned inner products above one half. -/
+/-- When `p` exceeds `q` at only one coordinate `k`, the relation between the squares and the two given bounds
+force all three inner products above one half. -/
 private theorem pivot_scores (p w q : Row → ℝ) (t : ℝ) (ht : 0 < t) (ht' : t < 1)
     (hp : ∀ i, 0 ≤ p i) (hw : ∀ i, 0 ≤ w i) (hq : ∀ i, 0 ≤ q i)
     (hnp : ∑ i, p i ^ 2 = 1) (hnw : ∑ i, w i ^ 2 = 1) (hnq : ∑ i, q i ^ 2 = 1)
@@ -191,7 +191,7 @@ theorem signed_alignment_bounds_incompatible (x : Row → Row → ℝ) (d : Row 
       (coordinate 2 1 (by decide) k) (deficit 0 1 (by decide) k)
     exact ⟨(score_comm (x 2) (x 0)) ▸ h₁,h₃,h₂⟩
 
-/-- For any three choices of orientations `d`, some pair `r`, `s` and some signs with product
+/-- For any three signs `d`, some pair `r`, `s` and some signs with product
 `d r * d s` give a signed sum `∑ k, signs k * x r k * x s k` above one half. -/
 theorem exists_signed_alignment_above_half (x : Row → Row → ℝ) (d : Row → ℝ) (t : ℝ)
     (ht : 0 < t) (ht' : t < 1) (hx : ∀ r k, 0 ≤ x r k)

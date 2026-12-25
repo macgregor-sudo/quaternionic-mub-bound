@@ -31,7 +31,8 @@ private theorem map_adjoint (A : Matrix (Fin 3) (Fin 3) ℂ) :
 /-- The standard basis and the three bases with entries `ω^(a m^2 + b m)/√3`, `a = 0, 1, 2`,
 `ω = e^(2πi/3)`, in the complex subfield `ℝ + ℝi` of ℍ.
 This is equivalent to the complex member of Chterental and Đoković's family
-(arXiv:0708.4051v1, Example 5.5) by column permutations and phases. -/
+(arXiv:0708.4051v1, Example 5.5) by permuting the columns, multiplying them on the right by unit
+quaternions and exchanging the last two bases; this equivalence is not stated in Lean. -/
 def fourierQuartet (k : Fin 4) : Basis := by
   let A := qutritBasisMatrix k
   refine ⟨A.map Quaternion.ofComplex, Unitary.mem_iff.mpr ⟨?_, ?_⟩⟩
@@ -40,7 +41,7 @@ def fourierQuartet (k : Fin 4) : Basis := by
   · change A.map Quaternion.ofComplex * (A.map Quaternion.ofComplex)ᴴ = 1
     rw [← map_adjoint, ← Matrix.map_mul, qutritBasisMatrix_complete k, map_identity]
 
-/-- The first member of the quartet is the standard basis. -/
+/-- Member 0 of the quartet is the standard basis. -/
 theorem fourierQuartet_zero : (fourierQuartet 0).val = 1 := by
   have h : qutritBasisMatrix 0 = 1 := by
     ext m b
@@ -65,7 +66,7 @@ private theorem qutritCharacter_eq_pow (a : Fin 3) :
 
 /-- The entry in row `m` and column `b` of member `a + 1` of the quartet is
 `ω^(a m^2 + b m)/√3` with `ω = qutritRoot`.
-The root is `qutritRoot = -1/2 + (√3/2)i`, and `Quaternion.ofComplex` uses the standard
+The cube root of unity `ω` is `qutritRoot = -1/2 + (√3/2)i`, and `Quaternion.ofComplex` uses the standard
 complex subfield. The indices use their representatives in `{0, 1, 2}`. -/
 theorem fourierQuartet_succ_apply (a m b : Fin 3) :
     (fourierQuartet a.succ).val m b =
@@ -103,7 +104,7 @@ theorem fourierQuartet_pairwise_unbiased : Pairwise (fun i j => MutuallyUnbiased
   rw [← map_adjoint, ← Matrix.map_mul, Matrix.map_apply, normSq_ofComplex]
   exact qutritBasisVector_unbiased i j hij a b
 
-/-- The four bases in the explicit quartet are distinct. -/
+/-- The four bases in the complex quartet are distinct. -/
 theorem fourierQuartet_injective : Function.Injective fourierQuartet := by
   intro i j heq
   by_contra hij

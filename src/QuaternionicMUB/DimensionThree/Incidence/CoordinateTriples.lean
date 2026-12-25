@@ -98,7 +98,7 @@ private theorem edgeBlock_mem (B : Fin 5 → QBasis) (i : Fin 5) (e : Edge)
   exact ⟨⟨hcard, ⟨i, j.val, k.val, j.property.symm, hjk, k.property.symm, rfl, hz⟩⟩,
     by simp [edgeBlock]⟩
 
-/-- Columns of `g` with a repeated entry count the unordered zero-trace triples containing the selected basis. -/
+/-- Columns of `g` with a repeated entry count the unordered triples of bases that contain the selected basis and for which some product of three rank-one projections, one per basis, has trace with zero real part. -/
 theorem four_incident_triples_of_four_repeated_pairs (hcount : FourRepeatedPairs)
     (hzero : ∀ p q : UnitPhase, FourierFlat (relativePhases p q) →
       (HasRepeatedEntry (pairCosineColumn p q) ↔ HasZeroTripleTrace QBasis.coordinate (phasedFourier p) (phasedFourier q))) :

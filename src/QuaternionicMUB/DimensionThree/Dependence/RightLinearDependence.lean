@@ -3,7 +3,7 @@ module
 
 public import QuaternionicMUB.DimensionThree.Dependence.CoordinateTrace
 
-/-! For three pairwise unbiased bases, some choice of columns is right-linearly dependent exactly when some choice has zero real projector trace. -/
+/-! For three pairwise unbiased bases, some choice of columns is right-linearly dependent exactly when for some choice the product of the three rank-one projections has trace with zero real part. -/
 
 @[expose] public section
 noncomputable section
@@ -40,8 +40,9 @@ private theorem normalize_relation (v w y z : Q) (hv : Quaternion.normSq v = 1 /
     star v * (v * y + w * z) = ((1 / 3 : ℝ) : Q) * y + (star v * w) * z := by
   simp only [mul_add, ← mul_assoc, Quaternion.star_mul_self, hv]
 
-/-- With a coordinate column selected, the other two restrictions are proportional
-over the quaternions exactly when their two rowwise overlaps agree. -/
+/-- With a column of the standard basis selected, the restrictions of the other two columns to the
+remaining rows are proportional over the quaternions exactly when the products `conj(v_m) w_m`
+agree on those two rows. -/
 private theorem coordinate_relation_iff_overlap (v w : Row → Q) (t : Row)
     (hv : ∀ m, Quaternion.normSq (v m) = 1 / 3) :
     (∃ x y z : Q, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) ∧ ∀ m : Row,
@@ -123,8 +124,8 @@ private theorem coordinate_relation_iff_trace (V W : QBasis)
     rw [trace_zero, mul_zero] at identity
     exact sub_eq_zero.mp (Quaternion.normSq_eq_zero.mp identity.symm)
 
-/-- A mutually unbiased triple admits a right-linearly dependent choice of rays exactly
-when some product of three rank-one projectors, one per basis, has zero real trace. -/
+/-- A triple of pairwise mutually unbiased bases admits a right-linearly dependent choice of rays exactly
+when some product of three rank-one projections, one per basis, has trace with zero real part. -/
 theorem dependent_rays_iff_zero_triple_trace :
     ∀ U V W : QBasis, IsUnbiasedTriple U V W → (HasDependentRays U V W ↔ HasZeroTripleTrace U V W) := by
   intro U V W h

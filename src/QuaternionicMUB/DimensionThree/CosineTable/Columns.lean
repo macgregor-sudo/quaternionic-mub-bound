@@ -3,7 +3,7 @@ module
 
 public import QuaternionicMUB.DimensionThree.CosineTable.Definitions
 
-/-! Quaternion matrices and common rephasing for the signed area identity. -/
+/-! Quaternion matrices, and left multiplication of phase vectors by the same phase vector, used in the trace identity for the signed double area. -/
 
 @[expose] public section
 noncomputable section
@@ -105,7 +105,7 @@ theorem zero_area_of_flat_relative (h : SignedAreaIdentity) (p q : UnitPhase)
   rw [forwardEdge_sum_zero hpq] at hs
   simpa using hs
 
-/-- The inner product of two Hopf images, before unit normalization. -/
+/-- The inner product of the images of two quaternions under the Hopf map, before unit normalization. -/
 theorem arrow_inner_coordinates (p q : Q) :
     inner ℝ (hopfImage p) (hopfImage q) =
       2 * Complex.normSq (phaseA (fun _ => star p * q) 0) -
@@ -126,7 +126,7 @@ theorem pairCosineColumn_comm (p q : UnitPhase) : pairCosineColumn q p = pairCos
   funext m
   exact real_inner_comm _ _
 
-/-- Given the signed trace identity, two columns `g^{uv}`, `g^{uw}` with a common label have zero
+/-- Given the trace identity `SignedAreaIdentity`, two columns `g^{uv}`, `g^{uw}` with a common label have zero
 signed double area when all relative phases satisfy the autocorrelation condition. -/
 theorem area_vanishes_at_common_basis_of_trace_identity (h : SignedAreaIdentity) {ι : Type*}
     (P : ι → UnitPhase) (hP : PhaseFamily P) {i j k : ι} (hij : i ≠ j)
@@ -142,7 +142,8 @@ theorem area_vanishes_at_common_basis_of_trace_identity (h : SignedAreaIdentity)
   rw [hr]
   exact hP hjk
 
-/-- The signed identity implies vanishing for every pair of edges sharing a label. -/
+/-- The trace identity `SignedAreaIdentity` implies zero signed double area for every two columns whose
+pairs of labels have a label in common. -/
 theorem area_vanishes_on_adjacent_edges_of_trace_identity (h : SignedAreaIdentity) (P : Fin 4 → UnitPhase)
     (hP : PhaseFamily P) (e f : Edge) (ht : EdgesAdjacent e f) :
     signedDoubleArea (cosineTable P e) (cosineTable P f) = 0 := by

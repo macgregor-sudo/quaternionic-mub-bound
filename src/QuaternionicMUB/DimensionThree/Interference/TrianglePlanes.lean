@@ -48,12 +48,13 @@ def twoSidedPhaseIsometry (p q : Q) (hp : Quaternion.normSq p = 1)
     simp only [norm_mul, Quaternion.norm_star, hnorm p hp, hnorm q hq, one_mul, mul_one]
 
 /-- The two-dimensional real subspace `p ℂ (star q)`, the image of the complex subfield under
-`x ↦ p * x * star q` for two unit phases. -/
+`x ↦ p * x * star q` for two unit quaternions. -/
 def phasePlane (p q : Q) (hp : Quaternion.normSq p = 1)
     (hq : Quaternion.normSq q = 1) : Submodule ℝ Q :=
   Submodule.map (twoSidedPhaseIsometry p q hp hq).toLinearEquiv.toLinearMap phaseComplexSlice
 
-/-- The projection onto p C (star q) determined by the two row phases. -/
+/-- The orthogonal projection onto `p ℂ (star q)` sends `x` to `(x - (p i (star p)) x (q i (star q))) / 2`,
+for unit quaternions `p` and `q`. -/
 theorem projection_onto_triangle_plane (p q x : Q) (hp : Quaternion.normSq p = 1)
     (hq : Quaternion.normSq q = 1) :
     (phasePlane p q hp hq).starProjection x =

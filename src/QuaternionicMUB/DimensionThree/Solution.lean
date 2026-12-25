@@ -14,7 +14,7 @@ theorem finite_and_card_le_four (S : Set Basis) (hS : S.Pairwise MutuallyUnbiase
     S.Finite ∧ S.ncard ≤ 4 :=
   card_le_four_of_no_five no_five_mutually_unbiased_bases S hS
 
-/-- Every pairwise unbiased family of bases is finite of size at most four, and four exist. -/
+/-- Every pairwise mutually unbiased set of bases is finite of size at most four, and four exist. -/
 theorem maximum_four :
     (∀ S : Set Basis, S.Pairwise MutuallyUnbiased → S.Finite ∧ S.ncard ≤ 4) ∧
     (∃ B : Fin 4 → Basis, Function.Injective B ∧ Pairwise (fun i j => MutuallyUnbiased (B i) (B j))) :=

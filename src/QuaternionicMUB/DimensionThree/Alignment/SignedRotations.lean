@@ -13,7 +13,7 @@ namespace QuaternionicMUB.DimensionThree
 def gramCoordinate (a : Row → ℝ) (S : Row → Fin 4 → ℝ) (i : Fin 4) : EuclideanThreeSpace :=
   WithLp.toLp 2 (fun k => a k * S k i)
 
-/-- The Euclidean length of the corresponding row of the Gram factor, divided by two. -/
+/-- For nonnegative `a`, the Euclidean length of the corresponding row of `diag(a) S`, divided by two. -/
 def gramWeight (a : Row → ℝ) (S : Row → Fin 4 → ℝ) (k : Row) : ℝ :=
   a k * (Real.sqrt (∑ i, (S k i)^2) / 2)
 
@@ -107,9 +107,10 @@ private theorem gram_isometry_det_symm (O : EuclideanThreeSpace ≃ₗᵢ[ℝ] E
   change LinearMap.det O.toLinearEquiv.symm.toLinearMap * _ = _
   rw [hh, ← pow_two, hd]
 
-/-- Conjugating one diagonal sign choice by the two Gram identifications
+/-- Conjugating a diagonal matrix of signs by the two isometries `O` and `P`
 produces a proper rotation whose sum of inner products `alignment X Y R` is four times the
-corresponding signed sum of Gram weights. -/
+signed sum, over `k`, of the products
+`gramWeight a S k * gramWeight b S k`. -/
 theorem alignment_of_signed_rotation (X Y : Fin 4 → EuclideanThreeSpace)
     (a b : Row → ℝ) (S : Row → Fin 4 → ℝ)
     (O P : EuclideanThreeSpace ≃ₗᵢ[ℝ] EuclideanThreeSpace)

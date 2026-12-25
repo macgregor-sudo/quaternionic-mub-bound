@@ -30,7 +30,7 @@ private theorem hyperplaneReflection_det (n : EuclideanThreeSpace) (hn : n ≠ 0
   rw [hyperplaneReflection, det_reflection, orthogonal_orthogonal]
   simp [finrank_span_singleton hn]
 
-/-- A single hyperplane factor acts on imaginary coordinates by quaternion
+/-- A single hyperplane reflection acts on imaginary coordinates by quaternion
 conjugation multiplied by its determinant. -/
 private theorem hyperplaneReflection_lift (n : EuclideanThreeSpace) :
     ∃ q : Q, Quaternion.normSq q = 1 ∧ ∀ v,
@@ -86,8 +86,8 @@ private theorem hyperplaneProduct_lift (ns : List EuclideanThreeSpace) :
     rw [LinearMap.det_comp, hpAct, hqAct]
     simp only [star_mul, smul_mul_assoc, mul_smul_comm, smul_smul, mul_assoc, S]
 
-/-- Cartan–Dieudonné supplies the hyperplane factors. Tracking their determinant
-signs removes the scalar on the proper-rotation component. -/
+/-- By the Cartan–Dieudonné theorem a rotation is a product of hyperplane reflections. Tracking their
+determinant signs removes the scalar for proper rotations. -/
 theorem exists_unit_quaternion_of_proper_rotation (R : EuclideanThreeSpace ≃ₗᵢ[ℝ] EuclideanThreeSpace) (hR : IsProperRotation R) :
     ∃ q : Q, Quaternion.normSq q = 1 ∧
       ∀ v, pureQuaternion (R v) = q * pureQuaternion v * star q := by
@@ -97,8 +97,8 @@ theorem exists_unit_quaternion_of_proper_rotation (R : EuclideanThreeSpace ≃�
   rw [hprod, show LinearMap.det R.toLinearEquiv.toLinearMap = 1 from hR] at hact
   exact ⟨q, hq, by simpa only [one_smul] using hact⟩
 
-/-- The bound on squared vertex overlaps gives the bound of two on the sum of inner products
-`alignment` under proper rotations. -/
+/-- The bound on the squared real inner products of a unit quaternion with the triangle vertices gives
+the bound of two on the sum of inner products `alignment` under proper rotations. -/
 theorem rotation_bound_of_interference_bound (cap : InterferenceBound (Fin 4)) : RotationBound := by
   intro P hP r s hrs R hR
   obtain ⟨q, hq, hact⟩ := exists_unit_quaternion_of_proper_rotation R hR

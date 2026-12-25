@@ -40,8 +40,8 @@ private theorem factorRange_apply (M N : Synthesis) (h : M.ker ≤ N.ker) (a : F
     factorRange M N h ⟨M a, mem_range_self M a⟩ = N a := by
   simp [factorRange, quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply, Submodule.liftQ_apply]
 
-/-- Restrict the first endpoint synthesis to the range of the middle synthesis,
-then extend it by zero on the orthogonal complement. -/
+/-- There is a linear map that sends each vector `X 1 i` to `X 0 i` and satisfies the norm bound below;
+it is built to be zero on the orthogonal complement of the span of the `X 1 i`. -/
 private theorem exists_endpointFactor (X : Row → Fin 4 → EuclideanThreeSpace) (t : ℝ)
     (ht : 0 < t) (ht' : t < 1)
     (hG : Matrix.gram ℝ (X 1) = t • Matrix.gram ℝ (X 0) + (1 - t) • Matrix.gram ℝ (X 2)) :
@@ -85,8 +85,8 @@ private theorem repr_inner (b : OrthonormalBasis Row ℝ EuclideanThreeSpace) (u
   rw [← b.repr.inner_map_map, PiLp.inner_apply]
   exact Finset.sum_congr rfl fun _ _ => by simp [mul_comm]
 
-/-- The three Grams are diagonal congruences by the same rectangular factor.
-The middle factor need not have rank three. -/
+/-- The three Gram matrices have the form `Sᵀ D S` with one matrix `S` for all three and `D` diagonal.
+The vectors `X 1 i` need not span three-space. -/
 theorem exists_simultaneous_gram_factors (X : Row → Fin 4 → EuclideanThreeSpace) (t : ℝ)
     (ht : 0 < t) (ht' : t < 1)
     (hG : Matrix.gram ℝ (X 1) = t • Matrix.gram ℝ (X 0) + (1 - t) • Matrix.gram ℝ (X 2)) :

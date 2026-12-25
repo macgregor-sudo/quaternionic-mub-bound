@@ -29,7 +29,7 @@ private theorem rtrace_edgeTest_mul (r s : Row) (x : Q) (A : QMat) :
 
 /-- The traceless Hermitian matrix with entry `x` at `(r, s)`, `star x` at `(s, r)` and zeros
 elsewhere, as a vector of the space of traceless Hermitian matrices. It is the test matrix in the
-proof of the bound on squared vertex overlaps. -/
+proof of the bound on the squared real inner products of `x` with the triangle vertices. -/
 private def edgeHilbert (r s : Row) (hrs : r ≠ s) (x : Q) : TracelessHilbert :=
   tracelessHilbertEquiv.symm ⟨edgeTest r s x, edgeTest_hermitian r s x, by
     change rtrace (edgeTest r s x) = 0
@@ -57,7 +57,7 @@ private theorem edgeFrequency_bijective (r s : Row) (hrs : r ≠ s) :
   revert r s
   decide
 
-/-- The `(r, s)` entry of the projector onto column `a` of the phased Fourier basis is one third
+/-- The `(r, s)` entry of the projection onto column `a` of the phased Fourier basis is one third
 of the triangle vertex with index `edgeFrequency r s a`; for distinct rows this index runs over
 all three vertices as `a` does. -/
 private theorem phased_point_edge (p : UnitPhase) (r s a : Row) :
@@ -99,7 +99,8 @@ private theorem edgeHilbert_inner_centered (p : UnitPhase) (r s : Row) (hrs : r 
   rw [hre]
   ring
 
-/-- The bound of nine halves on squared vertex overlaps when the relative phases satisfy the
+/-- The bound of nine halves on the sum of the squared real inner products of a unit quaternion `x`
+with the triangle vertices, for distinct rows `r`, `s`, when the relative phases satisfy the
 autocorrelation condition: Bessel's inequality for the pairwise
 orthogonal spaces of traceless matrices diagonal in the unbiased bases, applied to the test
 matrix `edgeTest r s x`. -/

@@ -102,7 +102,7 @@ private theorem cyclicAreaTrace_value (p q : UnitPhase) (hp : FourierFlat p.val)
       simp_rw [hs]
       rfl
 
-/-- The signed trace identity: for two unit phase vectors that each satisfy `FourierFlat`, the
+/-- The trace identity for the signed double area (Lemma 1 of the paper): for two phase vectors that each satisfy `FourierFlat`, the
 signed double area of `γ(p)` and `γ(q)` is twice the real trace of
 `J (∑ m, R m) J ((B 0)ᴴ A 1 - (B 1)ᴴ A 0)`. -/
 theorem signed_area_trace_identity :
@@ -151,7 +151,7 @@ theorem signed_area_eq_zero_of_common_basis {ι : Type*} (P : ι → UnitPhase) 
     signedDoubleArea (pairCosineColumn (P i) (P j)) (pairCosineColumn (P i) (P k)) = 0 :=
   area_vanishes_at_common_basis_of_trace_identity signed_area_trace_identity P hP hij hik
 
-/-- The signed area vanishes on any two edges that share a basis label. -/
+/-- The signed double area vanishes for any two columns whose pairs share a basis label. -/
 theorem signed_area_eq_zero_of_edges_sharing_a_basis (P : Fin 4 → UnitPhase) (hP : PhaseFamily P) (e f : Edge)
     (ht : EdgesAdjacent e f) : signedDoubleArea (cosineTable P e) (cosineTable P f) = 0 :=
   area_vanishes_on_adjacent_edges_of_trace_identity signed_area_trace_identity P hP e f ht

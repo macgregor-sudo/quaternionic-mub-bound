@@ -4,7 +4,7 @@ module
 public import QuaternionicMUB.DimensionThree.Incidence.RepeatedCosines
 public import QuaternionicMUB.DimensionThree.Dependence.RightLinearDependence
 
-/-! Triples admitting right-linearly dependent rays are the triples of zero real projector trace. -/
+/-! Triples admitting right-linearly dependent rays are the triples for which some product of three rank-one projections, one per basis, has trace with zero real part. -/
 
 @[expose] public section
 noncomputable section

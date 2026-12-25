@@ -27,9 +27,10 @@ private theorem twice_trace (a b c : Q)
   rw [Quaternion.normSq_add] at habc
   linarith
 
-/-- For the two rows `r`, `s` other than `t`, the squared norm of the difference of the rowwise
-overlaps is twice the real trace of the product of three rank-one projectors: row `t` of the
-coordinate basis `QBasis.coordinate`, vector `b` of `V` and vector `c` of `W`. -/
+/-- For the two rows `r`, `s` other than `t`, the squared norm of the difference of the
+products `conj(v_m) w_m` at `m = r` and `m = s` is twice the real trace of the product of three
+rank-one projections: vector `t` of the standard basis `QBasis.coordinate`, vector `b` of `V` (here
+`v`) and vector `c` of `W` (here `w`). -/
 theorem twice_coordinate_trace_eq_row_overlap_difference :
     ∀ V W : QBasis, IsUnbiasedTriple QBasis.coordinate V W → ∀ (t r s b c : Row),
   t ≠ r → t ≠ s → r ≠ s →

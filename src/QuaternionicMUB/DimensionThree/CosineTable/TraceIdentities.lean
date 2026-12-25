@@ -3,7 +3,7 @@ module
 
 public import QuaternionicMUB.DimensionThree.Fourier.PhaseGeometry
 
-/-! Two-by-two trace algebra for the signed trace identity. -/
+/-! Two-by-two trace algebra for the trace identity for the signed double area. -/
 
 @[expose] public section
 noncomputable section
@@ -90,7 +90,9 @@ private theorem edgeBracket_constant (A B : Row → ComplexMatrix2) (hA : ∑ m,
     noncomm_ring
 
 /-- When `∑ m, E_m(P) = 0` and `∑ m, E_m(Q) = 0`, with `E_m(P) = P_m ⊙ conj P_{m+1}`
-(`forwardEdge`), the antisymmetric part of the cyclic trace is the real trace of
+(`forwardEdge`), the difference `Φ(P,Q) - Φ(Q,P)`, where `Φ(P,Q)` is the sum in the paper
+`∑ m, re tr (signMatrix (relativeEdge P Q m) signMatrix (forwardEdge Q m)ᴴ forwardEdge P (m+1))`,
+is the real trace of
 `signMatrix (∑ m, relativeEdge P Q m) signMatrix W` for the single matrix
 `W = (forwardEdge Q 0)ᴴ forwardEdge P 1 - (forwardEdge Q 1)ᴴ forwardEdge P 0`. -/
 theorem cyclicAreaTrace_sub (P Q : Row → ComplexMatrix2) (hP : ∑ m, forwardEdge P m = 0)

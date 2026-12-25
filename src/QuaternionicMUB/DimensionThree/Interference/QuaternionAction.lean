@@ -86,8 +86,7 @@ theorem quaternionInner_conjugate (p y z : Q) (hp : Quaternion.normSq p = 1) :
       conjugate_mul_unit p hp, one_mul, mul_assoc, conjugate_mul_unit p hp, mul_one]
   rw [h]
 
-/-- Conjugation by an imaginary quaternion times its squared norm gives the
-coordinate formula of the reflection in its axis. -/
+/-- Conjugation by an imaginary quaternion `n` is `|n|²` times the half-turn about the line of `n`. -/
 theorem pureQuaternion_axial (n v : EuclideanThreeSpace) :
     pureQuaternion n * pureQuaternion v * star (pureQuaternion n) =
       (2 * inner ℝ n v) • pureQuaternion n - ‖n‖ ^ 2 • pureQuaternion v := by
@@ -112,9 +111,10 @@ private theorem dot_complex_phase_sum (y : Q) :
 
 end QuaternionIdentities
 
-/-- The squared real inner products of `x` with the three vertices sum to three halves times the
-squared norm of the projection of `x` onto `p_r ℂ (star p_s)`.
-The sum is determined by the two Hopf images and conjugation by the input quaternion. -/
+/-- For a unit quaternion `x` the squared real inner products of `x` with the three vertices sum to
+`3/4 * (1 + ⟪Hopf(p_r), x Hopf(p_s) (star x)⟫)`, where the images under the Hopf map are read as
+imaginary quaternions. This is three halves times the squared norm of the projection of `x` onto
+`p_r ℂ (star p_s)`. -/
 theorem sum_squared_vertex_overlaps_eq_hopf_alignment (p : UnitPhase) (r s : Row) (x : Q)
     (hx : Quaternion.normSq x = 1) :
     (∑ k, quaternionInner x (triangleVertex p r s k) ^ 2) =

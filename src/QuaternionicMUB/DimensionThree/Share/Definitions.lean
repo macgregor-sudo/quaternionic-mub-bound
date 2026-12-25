@@ -4,14 +4,14 @@ module
 public import QuaternionicMUB.DimensionThree.Bases
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 
-/-! The invariant `σ` of three bases, written `share` in Lean, and the equivalence of four-member
-families.
+/-! The invariant `σ` of three bases, written `share` in Lean, and the equivalence of families of
+four.
 
 For three bases with columns `u_a`, `v_b`, `w_c`, `σ` is six times the sum of the squares of
 the 27 numbers `re ((u_a^* v_b) (v_b^* w_c) (w_c^* u_a)) - 1/9`; for pairwise unbiased bases it is
 162 times the variance of the 27 real parts. Equivalence of families is the
 notion of Chterental and Đoković (arXiv:0708.4051v1, §5, p. 21): a common unitary change of
-coordinates, rephasing and reordering the vectors of each basis, and relabelling the bases. -/
+coordinates, rephasing (right multiplication by unit quaternions) and reordering the vectors of each basis, and relabelling the bases. -/
 
 @[expose] public section
 noncomputable section
@@ -30,8 +30,8 @@ def IsMonomialUnitary (M : Matrix (Fin 3) (Fin 3) (Quaternion ℝ)) : Prop :=
   ∃ (π : Equiv.Perm (Fin 3)) (d : Fin 3 → Quaternion ℝ),
     (∀ k, Quaternion.normSq (d k) = 1) ∧ M = π.permMatrix (Quaternion ℝ) * Matrix.diagonal d
 
-/-- Two four-member families are equivalent when a common unitary `G`, a relabelling `σ` of the
-bases and a reordering and rephasing `M i` of the vectors of each basis carry one to the other:
+/-- Two families of four are equivalent when a common unitary `G`, a relabelling of the bases (the
+permutation `σ`, not the invariant) and a reordering and rephasing `M i` of the vectors of each basis carry one to the other:
 `C (σ i) = G * B i * M i`. -/
 def QuartetEquivalent (B C : Fin 4 → Basis) : Prop :=
   ∃ (G : Basis) (σ : Equiv.Perm (Fin 4)) (M : Fin 4 → Matrix (Fin 3) (Fin 3) (Quaternion ℝ)),

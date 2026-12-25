@@ -7,15 +7,15 @@ public import QuaternionicMUB.DimensionThree.Alignment.SimultaneousFactors
 public import QuaternionicMUB.DimensionThree.Alignment.SignedRotations
 public import QuaternionicMUB.DimensionThree.Alignment.ThreeVectors
 
-/-! A strict convex relation on three Gram matrices gives two of the configurations and a proper rotation whose sum of inner products exceeds two. -/
+/-! For three lists of four unit vectors, if the Gram matrix of list one is a strict convex combination of those of lists zero and two, then two of the three lists and a proper rotation have a sum of inner products exceeding two. -/
 
 @[expose] public section
 noncomputable section
 open scoped BigOperators InnerProductSpace Matrix
 namespace QuaternionicMUB.DimensionThree
 
-/-- A strict convex relation among the Gram matrices of three configurations of four unit
-vectors gives configurations `X r`, `X s` at distinct indices and a proper rotation `R` for which the
+/-- If the Gram matrix of `X 1` is a strict convex combination of those of `X 0` and `X 2`,
+for three lists of four unit vectors, then there are lists `X r`, `X s` at distinct indices and a proper rotation `R` for which the
 sum of inner products `∑ i, ⟪X r i, R (X s i)⟫`, written `alignment (X r) (X s) R`, exceeds two. -/
 theorem collinear_grams_force_alignment :
     ∀ (X : Row → Fin 4 → EuclideanThreeSpace), (∀ r i, ‖X r i‖ = 1) →

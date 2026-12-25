@@ -2,38 +2,32 @@ version: v0.4
 project:
   name: At most four mutually unbiased bases in quaternionic dimension three
   description: >-
-    Two orthonormal bases of the right quaternionic Hilbert space of dimension
-    three are mutually unbiased if the squared norm of every cross-basis inner
-    product is one third. Every pairwise mutually unbiased set of orthonormal
-    bases is finite and has at most four members. The standard basis and three
-    Fourier bases with quadratic phases in a complex subfield of the
-    quaternions give an injectively indexed family of four, the complex
-    quartet.
+    Two orthonormal bases of the right quaternionic Hilbert space of dimension three are mutually
+    unbiased if the squared norm of every cross-basis inner product is one third. Every pairwise
+    mutually unbiased set of orthonormal bases is finite and has at most four members, and four
+    distinct, pairwise mutually unbiased bases exist. The proof of existence uses the complex
+    quartet: the standard basis and the three bases with entries ω^(am²+bm)/√3 in row m and column
+    b, a = 0, 1, 2, where ω is a primitive cube root of unity in a complex subfield of the
+    quaternions.
 
-    Suppose five such bases exist. After sending any one of them to the
-    standard basis, the rays of the other four are represented by Fourier
-    matrices multiplied on the left by diagonal matrices of unit quaternions.
-    In each coordinate row, pairwise dot products of the four Hopf images of
-    the phases, the conjugates of the imaginary unit i by them, give six real
-    numbers. A value repeated across rows for a given pair detects a
-    right-linearly dependent choice of vectors, one from each of the pair and
-    one from the standard basis. Exactly four pairs have a repetition. Each of
-    the five bases therefore lies in four unordered triples with such a
-    choice. Counting these incidences by bases gives twenty, and counting them
+    Suppose five such bases exist, and send any one of them to the standard basis. Each of the
+    other four then has the rays of a Fourier matrix multiplied on the left by a diagonal matrix
+    of unit quaternions. In each row the Hopf map, which conjugates the imaginary unit i by a
+    given unit quaternion, gives four unit vectors with six pairwise inner products. For exactly
+    four of the six pairs of bases, two rows give the same value. These are the pairs that,
+    together with the standard basis, admit a choice of vectors, one from each basis, that is
+    linearly dependent with coefficients on the right. So each of the five bases lies in four
+    unordered triples with such a choice. Counting by bases gives twenty incidences, and counting
     by triples gives a multiple of three.
 
-    A further theorem, not part of the compared statement, computes the invariant σ,
-    built from the real parts of cyclic products of three overlaps, for one
-    triple in the one-parameter family of Chterental and Đoković. Its value is
-    1 − (2/3)t² when the real parameters satisfy s² + t² = 3/4. Every triple
-    of the complex quartet has σ = 1, so the two quartets are inequivalent for
-    nonzero t.
+    A further theorem, not part of the statement in `Challenge.lean`, shows that the four bases of
+    Chterental and Đoković with real parameters s, t, where s² + t² = 3/4 and t ≠ 0, are not
+    equivalent to the complex quartet.
 
-    This Lean development accompanies the paper of the same title. The README
-    states the compared theorem in full and lists further results.
+    This Lean development accompanies the paper of the same title. The README gives the statement
+    in `Challenge.lean` in full and lists further results.
   authors:
-    - name: Robert R. MacGregor
-      orcid: 0009-0003-1734-8054
+    - Robert R. MacGregor  # https://orcid.org/0009-0003-1734-8054
   responsible_maintainers: [Robert R. MacGregor]
   license: Apache-2.0
 classification:
@@ -44,38 +38,68 @@ sources:
     title: At most four mutually unbiased bases in quaternionic dimension three
     authors: [Robert R. MacGregor]
     relationship: formalizes
+    id: https://hexagonmath.org/abs/2612.01010v2
     location: Corollary 8 (compared), statements 1–7 and Proposition 9 (library), and the final equivalence of Lemma 10 (library)
-    note: The source is the accompanying paper. The existence witness is the family the paper calls the complex quartet.
+    note: The source is version 2 of the accompanying paper. The existence witness is the family the paper calls the complex quartet.
   - type: paper
     title: On orthostochastic, unistochastic and qustochastic matrices
     authors: [Oleg Chterental, Dragomir Ž. Đoković]
     relationship: background
     id: https://arxiv.org/abs/0708.4051v1
     location: Section 4, Theorem 5.1, proof of Theorem 5.4, Example 5.5, and Problem 6.3
-    note: Order-three quaternionic Hadamard normal form, dimension bound, examples of four bases and classification problem.
+    note: The source reduces every 3×3 matrix of unit quaternions with orthogonal columns (a quaternionic Hadamard matrix of order three) to the Fourier matrix √3F, allowing column permutations. The normal form D_p(√3F)D_λ used here, where D_p and D_λ are diagonal matrices of unit quaternions, needs no column permutation. The source also gives the dimension bound, examples of four bases and the classification problem.
   - type: paper
     title: On the planes of Cartan's cubics and the missing seven
     authors: [Robert R. MacGregor]
     relationship: background
     id: https://hexagonmath.org/abs/2611.01171v3
     location: Lemma 5.2 and Theorem B
-    note: Unbiasedness condition for phased Fourier matrices and the earlier upper bound of five.
+    note: A phased Fourier matrix is a Fourier matrix multiplied on the left by a diagonal matrix of unit quaternions, its phases. Two phased Fourier matrices with phases p_r and q_r have a relative phase, with entries conj(p_r) q_r and two complex components α, β, where its entries are α_m + β_m j. They are mutually unbiased exactly when the lag-one cyclic autocorrelation of each component vanishes, that is, Σ α_{m+1} conj(α_m) = 0 and Σ β_{m+1} conj(β_m) = 0 with indices modulo three. The source gives this autocorrelation condition and the earlier upper bound of five.
+  - type: paper
+    title: Mutually unbiased bases and orthogonal decompositions of Lie algebras
+    authors: [P. O. Boykin, M. Sitharam, P. H. Tiep, P. Wocjan]
+    relationship: background
+    id: https://arxiv.org/abs/quant-ph/0506089v1
+    location: Theorem 6.5
+    note: Quantum Inf. Comput. 7 (2007) 371–382. Cited in docs/PAPER-COVERAGE.md for the fact that ℂ³ has only one family of four pairwise mutually unbiased bases up to equivalence, which is not formalized or used here.
+  - type: paper
+    title: All mutually unbiased bases in dimensions two to five
+    authors: [S. Brierley, S. Weigert, I. Bengtsson]
+    relationship: background
+    id: https://arxiv.org/abs/0907.4097v2
+    location: Section 2.2 and Table 1
+    note: Quantum Inf. Comput. 10 (2010) 803–820. Cited in docs/PAPER-COVERAGE.md for the same fact, which is not formalized or used here.
 related_formalizations:
-  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000073&version=1
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000057&version=1
+    relationship: supersedes
+    note: Version 1.0.0 of this package, commit 12f6e508223a02fe465e4fb7f0c8e454daf720f3, tag v1.0.0. Its lakefile.toml and CITATION.cff give the version number as 0.1.0. The present version 1.0.1 has the same Lean code, toolchain and dependency pins; its comments and prose are revised to follow version 2 of the paper. Section 5 of the paper refers to tag v1.0.0, and every declaration it names has the same name and statement here.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000073&version=1
     relationship: builds-on
-    note: The order-three quaternionic Hadamard normal form, the unbiasedness condition for phased Fourier matrices and the Bessel inequality for the diagonal subspaces are imported from cartan-cubic-planes v1.0.2 at 1757cc7c89275ab7add4f8bbde4ca7171422bbc4, whose Lean sources, toolchain and Lake files match registered version 1 at 38a79db212924d3f85f38d86277330d833f8c83f.
-  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000005&version=1
+    note: The order-three quaternionic Hadamard normal form, the autocorrelation condition for mutual unbiasedness of phased Fourier matrices, the Bessel inequality for the spaces of traceless Hermitian matrices diagonal in the respective bases and identities for the traces of products of three rank-one projections are imported from cartan-cubic-planes v1.0.2 at 1757cc7c89275ab7add4f8bbde4ca7171422bbc4, whose Lean sources, toolchain and Lake files match registered version 1 at 38a79db212924d3f85f38d86277330d833f8c83f.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=1
     relationship: builds-on
-    note: The complex basis matrices and their overlaps are imported through cartan-cubic-planes, from albert-sequential-measurements at 10e5ca8ce341a1cb3a812569d3081005a40007c8.
-  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-13-000001&version=1
+    note: The complex basis matrices and their overlaps are imported through cartan-cubic-planes, from albert-sequential-measurements at 10e5ca8ce341a1cb3a812569d3081005a40007c8. This is v2.0.0, the commit of registered version 1; the later registered version 2 (https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=2) is not used.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-09-13-000001&version=1
     relationship: other
     note: Earlier formalization by the same author (invariants of split Albert frame triples); no code or statement of it is used here.
-  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-16-000013&version=1
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-16-000013&version=1
     relationship: other
     note: Earlier formalization by the same author (compact Albert recognition); no code or statement of it is used here.
-  - id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-29-000034&version=1
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-29-000034&version=1
     relationship: other
     note: Earlier formalization by the same author (the tight 39-point code); no code or statement of it is used here.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000005&version=1
+    relationship: other
+    note: Formalization by the same author (finite-quantum-memory), registered after version 1.0.0 of this package; no code or statement of it is used here.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000165&version=1
+    relationship: other
+    note: Formalization by the same author (projective-face-lattices), registered after version 1.0.0 of this package; no code or statement of it is used here.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000118&version=1
+    relationship: other
+    note: Formalization by the same author (entangled-quantum-loops), registered after version 1.0.0 of this package; no code or statement of it is used here.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000130&version=1
+    relationship: other
+    note: Formalization by the same author (cartan-cubic-rigidity v1.0.0), registered after version 1.0.0 of this package. It imports version 1.0.0 of this package, at 12f6e508223a02fe465e4fb7f0c8e454daf720f3, for QuaternionicMUB.DimensionThree.maximum_four; nothing of it is used here.
 automation:
   methods:
     - method: agent
@@ -83,10 +107,12 @@ automation:
       note: >-
         Except for the paper's AI statement quoted below and attributed third-party material, AI agents produced
         all mathematics, proofs, text and Lean code of the paper and of this repository.
-        The AI statement of the paper reads: "All text, mathematics and proofs herein, and all Lean 4 code,
-        were produced by Anthropic Claude Fable 5.2 and Opus 5.5, OpenAI Astra 6.2 and Sol 6.2, and Google
-        Gemini 4 Carbon and Neon. Except for this statement, all content herein was generated by AI and has not been
-        understood without AI interpretation."
+        The AI statement of the paper reads: "The text, mathematics and all Lean 4 code were prepared with Claude (Fable 5.2, Opus 5.5),
+        GPT (Astra 6.2, Sol 6.2) and Gemini 4 (Carbon, Neon). Except for this sentence, all content herein was
+        generated by AI and has not been understood without AI interpretation."
+    - method: agent
+      models: [Claude Opus 5.6]
+      note: Revised comments and documents for this version; no Lean code.
     - method: agent
       note: Independent AI review of the Lean statements and proofs.
     - method: other
@@ -96,14 +122,15 @@ review:
   status: agent-reviewed; no human review
   notes: The work has had AI review only and no human review.
 status:
-  scope: The compared theorem gives finiteness, the upper bound for arbitrary pairwise unbiased sets and an injective family attaining it.
+  scope: The compared statement gives finiteness, the upper bound for arbitrary pairwise unbiased sets and an injective family attaining it.
   permitted_axioms: [propext, Classical.choice, Quot.sound]
-  challenge_placeholders: The sole statement placeholder is in the standalone Mathlib-only Challenge. The separate Solution supplies the proof.
+  challenge_placeholders: The sole statement left without proof (`sorry`) is in the standalone Mathlib-only Challenge. The separate Solution supplies the proof.
   main_results:
     - name: QuaternionicMUB.DimensionThree.maximum_four
+      declaration: QuaternionicMUB.DimensionThree.maximum_four
       comparator_config: comparator.json
   scope_notes:
     - The statement concerns ℍ³ as a right quaternionic Hilbert space with the positive definite form Σ conj(u_m) v_m.
-    - Proposition 9 of the paper (the value of the invariant σ on one triple and the non-equivalence of some families of four to the complex one) is proved in the library and is not a compared statement.
-    - Lemma 10 of the paper is formalized in its final form; for three pairwise unbiased bases, some choice of one vector from each is right-linearly dependent exactly when some such choice has zero real projector trace. Its distance formula and pointwise equivalence are proved in the paper.
+    - Proposition 9 of the paper (the value of the invariant σ on one triple and the non-equivalence of some families of four to the complex quartet) is proved in the library and is not a compared statement.
+    - Lemma 10 of the paper is formalized in its final form; for three pairwise unbiased bases, some choice of one vector from each is right-linearly dependent exactly when, for some such choice, the product of the three rank-one projections has trace with zero real part. Its distance formula is proved only in the paper. The equivalence for given vectors is proved in the paper; in Lean it is a private lemma for the case where the first basis is the standard basis.
     - Classification of families of four up to equivalence, part of Problem 6.3 of Chterental and Đoković, is not formalized.

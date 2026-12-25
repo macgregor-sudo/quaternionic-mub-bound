@@ -64,7 +64,8 @@ private theorem phase_of_equal_cubes (x y : ℂ) (h : y ^ 3 = x ^ 3) :
     · exact ⟨1, sub_eq_zero.mp hx⟩
   · exact ⟨2, sub_eq_zero.mp hy⟩
 
-/-- Equal magnitudes in a cyclic correlation force a cube-root ratio, including at zero. -/
+/-- If the cyclic correlation of three complex numbers vanishes and two of them have equal magnitude,
+one of the two is a cube root of unity times the other, including when both are zero. -/
 private theorem phase_of_correlation (x y z : ℂ)
     (h : y * star x + x * star z + z * star y = 0)
     (hn : Complex.normSq x = Complex.normSq y) :

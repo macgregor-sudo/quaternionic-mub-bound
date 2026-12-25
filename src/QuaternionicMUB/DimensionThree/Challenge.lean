@@ -16,11 +16,11 @@ namespace QuaternionicMUB.DimensionThree
 /-- The columns of a quaternionic unitary matrix are an ordered orthonormal basis. -/
 abbrev Basis := ↥(unitary (Matrix (Fin 3) (Fin 3) (Quaternion ℝ)))
 
-/-- Every cross-basis squared inner product is one third. -/
+/-- The squared norm of every inner product of vectors from the two bases is one third. -/
 def MutuallyUnbiased (U V : Basis) : Prop :=
   ∀ a b, Quaternion.normSq ((U.valᴴ * V.val) a b) = (1 / 3 : ℝ)
 
-/-- Every pairwise unbiased family of bases is finite of size at most four, and four exist. -/
+/-- Every pairwise mutually unbiased set of bases is finite of size at most four, and four exist. -/
 theorem maximum_four :
     (∀ S : Set Basis, S.Pairwise MutuallyUnbiased → S.Finite ∧ S.ncard ≤ 4) ∧
     (∃ B : Fin 4 → Basis, Function.Injective B ∧ Pairwise (fun i j => MutuallyUnbiased (B i) (B j))) := by

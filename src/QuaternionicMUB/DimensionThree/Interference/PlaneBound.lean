@@ -23,8 +23,8 @@ private theorem normSq_sub_dotQ (x y : Q) :
     Quaternion.re_neg, hr, quaternionInner]
   ring
 
-/-- On unit inputs the three vertex squares are three halves times the squared
-norm of orthogonal projection onto the subspace `p_r ℂ (star p_s)`. -/
+/-- For unit quaternions `x` the squared real inner products of `x` with the three vertices sum to
+three halves times the squared norm of the orthogonal projection of `x` onto the subspace `p_r ℂ (star p_s)`. -/
 theorem sum_squared_vertex_overlaps_eq_projection (p : UnitPhase) (r s : Row) (x : Q)
     (hx : Quaternion.normSq x = 1) :
     (∑ k, quaternionInner x (triangleVertex p r s k) ^ 2) =

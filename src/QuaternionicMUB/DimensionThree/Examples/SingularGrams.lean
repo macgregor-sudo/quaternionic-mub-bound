@@ -27,8 +27,8 @@ private theorem diagonalCoordinate_sq : diagonalCoordinate ^ 2 = 1 / 2 := by
   unfold diagonalCoordinate
   nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
-/-- Rows zero and two are signed copies of the first coordinate vector. Row one consists
-of the normalized sums of the first coordinate vector and the signed second vector. -/
+/-- List zero and list two consist of signed copies of the first coordinate vector. List one consists
+of the normalized sums of the first coordinate vector and the second coordinate vector with signs. -/
 def singularGramRows : Row → Fin 4 → EuclideanThreeSpace :=
   ![fun _ => vec 1 0 0,
     fun i => vec diagonalCoordinate (columnSign i * diagonalCoordinate) 0,
@@ -85,7 +85,7 @@ theorem singularGramRows_alignment :
   simp only [entry, Fin.sum_univ_four, diagonalCoordinate]
   ring
 
-/-- The identity is a proper rotation for which the sum of inner products of the first two rows,
+/-- The identity is a proper rotation for which the sum of inner products of the first two lists,
 `alignment`, exceeds two. -/
 theorem singularGramRows_aligns_proper :
     IsProperRotation (LinearIsometryEquiv.refl ℝ EuclideanThreeSpace) ∧
@@ -109,7 +109,8 @@ private theorem rank_outer_self (u : Fin 4 → ℝ) (hu : u 0 = 1) :
   have h := Matrix.rank_submatrix_le (Matrix.vecMulVec u u) pick pick
   rwa [hsub, Matrix.rank_one, Fintype.card_fin] at h
 
-/-- The two endpoint Grams have rank one, and their strict average has rank two. -/
+/-- The Gram matrices for indices zero and two have rank one, and the one for index one, a strict convex
+combination of them, has rank two. -/
 theorem singularGramRows_ranks :
     (Matrix.gram ℝ (singularGramRows 0)).rank = 1 ∧
     (Matrix.gram ℝ (singularGramRows 1)).rank = 2 ∧

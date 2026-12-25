@@ -21,7 +21,8 @@ private theorem distinct_table_rows {g : Edge → Row → ℝ} (forbidden : HasN
     ⟨⟨(0,2), by decide⟩, Or.inr rfl, same _⟩,
     ⟨⟨(2,3), by decide⟩, Or.inl rfl, same _⟩⟩
 
-/-- If all column areas vanish, the three distinct rows have a strict middle row. -/
+/-- If every two columns have signed double area zero, one of the three distinct rows lies strictly
+between the other two on a line. -/
 private theorem strict_middle_row {g : Edge → Row → ℝ} (forbidden : HasNoTriangleWithPendant g)
     (vanish : ∀ e f, signedDoubleArea (g e) (g f) = 0) :
     ∃ σ : Equiv.Perm Row, ∃ t : ℝ, 0 < t ∧ t < 1 ∧
@@ -87,10 +88,10 @@ private theorem gram_eq_of_off_diagonal (X : Row → Fin 4 → EuclideanThreeSpa
         real_inner_comm (X (σ 0) j) (X (σ 0) i), real_inner_comm (X (σ 2) j) (X (σ 2) i)]
     exact off ⟨(j,i), hji⟩
 
-/-- Let `X` give four unit vectors of ℝ³ in each row, and assume the Gram-matrix statement
+/-- Let `X` give three lists of four unit vectors of ℝ³, and assume the Gram-matrix statement
 `CollinearGramAlignment` of Lemma 5. If the sum of inner products `alignment (X r) (X s) R` is at
-most two for all distinct rows and proper rotations, and the graph of equal entries contains no
-triangle joined by an edge to its fourth label (a paw), then some two columns of Gram entries have
+most two for all distinct indices `r`, `s` and proper rotations `R`, and the graph of equal entries contains no
+triangle joined by an edge to the fourth label (a paw), then some two columns of Gram entries have
 nonzero signed double area. -/
 theorem nonzero_area_columns_of_alignment (gram : CollinearGramAlignment) (X : Row → Fin 4 → EuclideanThreeSpace)
     (unit : ∀ r i, ‖X r i‖ = 1)

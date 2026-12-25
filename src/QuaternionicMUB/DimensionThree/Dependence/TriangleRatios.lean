@@ -95,7 +95,7 @@ private theorem coordinate_trace_zero_iff_vertex (coordTrace : CoordinateTraceId
     rw [hh.mpr hv, sub_self, map_zero] at h₁
     linarith
 
-/-- For the coordinate basis `QBasis.coordinate`, zero real projector trace is equivalent to a shared vertex on a pair of rows. -/
+/-- For the standard basis `QBasis.coordinate`, some product of three rank-one projections, one per basis, has trace with zero real part exactly when there is a shared vertex on a pair of rows. -/
 theorem zero_triple_trace_iff_shared_vertex_of_coordinate_trace (coordTrace : CoordinateTraceIdentity) (p q : UnitPhase)
     (hMU : IsUnbiasedTriple QBasis.coordinate (phasedFourier p) (phasedFourier q)) :
     HasZeroTripleTrace QBasis.coordinate (phasedFourier p) (phasedFourier q) ↔
@@ -128,7 +128,7 @@ theorem repeated_row_cosine_iff_zero_triple_trace (p q : UnitPhase) (h : Fourier
   repeated_cosines_iff_zero_trace_of_coordinate_trace equal_row_cosines_iff_shared_vertex twice_coordinate_trace_eq_row_overlap_difference p q h
     ⟨coordinate_phased_unbiased p, coordinate_phased_unbiased q, (phased_fourier_unbiased_iff_flat p q).mpr h⟩
 
-/-- For the coordinate basis `QBasis.coordinate`, dependent rays can be chosen exactly when two row-ratio triangles share a vertex. -/
+/-- For the standard basis `QBasis.coordinate`, dependent rays can be chosen exactly when, for some two rows `r`, `s`, the vertex sets `T_rs(p)` and `T_rs(q)` share a vertex. -/
 theorem dependent_rays_iff_shared_vertex (p q : UnitPhase) (hf : FourierFlat (relativePhases p q)) :
     HasDependentRays QBasis.coordinate (phasedFourier p) (phasedFourier q) ↔
       ∃ r s : Row, r ≠ s ∧ ∃ k l, triangleVertex p r s k = triangleVertex q r s l := by

@@ -3,7 +3,7 @@ module
 
 public import QuaternionicMUB.DimensionThree.Fourier.PhaseGeometry
 
-/-! The real `3×6` matrix `g` of inner products of Hopf images: its three rows and its six columns,
+/-! The real `3×6` matrix `g` of inner products of images under the Hopf map: its three rows and its six columns,
 indexed by pairs of bases. -/
 
 @[expose] public section
@@ -16,7 +16,7 @@ abbrev Edge := {p : Fin 4 × Fin 4 // p.1 < p.2}
 
 def HasRepeatedEntry (g : Row → ℝ) : Prop := ∃ r s, r ≠ s ∧ g r = g s
 
-/-- Two edges of the complete graph on the four labels are adjacent if they share an endpoint. -/
+/-- Two pairs of the four labels are adjacent if they have a label in common. -/
 def EdgesAdjacent (e f : Edge) : Prop :=
   e.val.1 = f.val.1 ∨ e.val.1 = f.val.2 ∨ e.val.2 = f.val.1 ∨ e.val.2 = f.val.2
 
@@ -39,7 +39,8 @@ def FourEdgeCount : Prop :=
   ∀ g : Edge → Row → ℝ, (∀ e f, EdgesAdjacent e f → signedDoubleArea (g e) (g f) = 0) →
     HasNonzeroAreaColumns g → HasNoTriangleWithPendant g → repeatedPairCount g = 4
 
-/-- The matrix `g` of four phase vectors: column `e` is `g^{uv}` for the edge `e = (u, v)`. -/
+/-- The matrix `g` of four phase vectors: column `e` is `g^{uv}` for the pair `e = (u, v)`.
+A phase vector is a triple of unit quaternions. -/
 def cosineTable (P : Fin 4 → UnitPhase) (e : Edge) : Row → ℝ :=
   pairCosineColumn (P e.val.1) (P e.val.2)
 
